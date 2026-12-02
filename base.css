@@ -192,4 +192,5 @@ nav .l.here{color:var(--c)}
 .gxtip{white-space:normal;width:280px;line-height:1.55}.gxtip .vd{font-style:normal;font:700 10.5px var(--mf);letter-spacing:.12em;padding:2px 7px;border-radius:6px;margin:4px 6px 4px 0;display:inline-block;border:1px solid var(--line2);color:var(--mute)}
 .gxtip .vd.g{color:var(--bg);background:var(--c);border-color:transparent}.gxtip .vd.r{color:#ff8a8a;border-color:rgba(255,120,120,.5)}
 @media (max-width:900px){.howto{grid-template-columns:1fr 1fr}}@media (max-width:520px){.howto{grid-template-columns:1fr}}
+
 footer .soc a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}footer .soc a:hover{color:var(--ink)}

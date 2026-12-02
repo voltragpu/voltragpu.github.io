@@ -16,7 +16,7 @@ window.G = (() => {
   const fx = document.createElement("div"); fx.innerHTML = `<canvas id="bgfx"></canvas><div class="glowc" id="glowc"></div><div class="prog" id="prog"></div>`; document.body.prepend(...fx.children);
   $("mnav").onclick = () => document.body.classList.toggle("mopen");
   const foot = document.createElement("footer");
-  foot.innerHTML = `<div class="wrap"><span>${BRAND} · voltragpu.com · prices read from Vast.ai, RunPod and Akash · per GPU-hour, before storage and bandwidth</span><span id="foot"></span></div>`;
+  foot.innerHTML = `<div class="wrap"><span>${BRAND} · voltragpu.com · prices read from Vast.ai, RunPod and Akash · per GPU-hour, before storage and bandwidth</span><span id="foot"></span><span class="soc"><a href="https://x.com/voltragpu_" target="_blank" rel="noopener">X @voltragpu_</a> · <a href="https://github.com/voltragpu" target="_blank" rel="noopener">GitHub</a></span></div>`;
   document.body.appendChild(foot);
   // next-page link at the bottom of every inner page
   const i = PAGES.findIndex(([s]) => s === cur);

@@ -22,7 +22,7 @@ window.G = (() => {
   const i = PAGES.findIndex(([s]) => s === cur);
   if (i >= 0) { const [ns, nn] = PAGES[(i + 1) % PAGES.length]; const nx = document.createElement("section"); nx.className = "nextp"; nx.innerHTML = `<div class="wrap"><a href="${ROOT}${ns}/"><span class="k">NEXT</span><b>${nn} →</b></a></div>`; foot.before(nx); }
   let data = null;
-  const load = async () => { if (data) return data; const j = await (await fetch(API ? API + "/v1/gpu?limit=1000" : ROOT + "data/snapshot.json")).json(); data = j; const at = (j.read_utc || "").replace("T", " ").slice(0, 16) + " UTC"; if ($("foot")) $("foot").textContent = "prices read " + at; return j; };
+  const load = async () => { if (data) return data; const j = await (await fetch(API ? API + "/v1/gpu?limit=1000" : ROOT + "data/snapshot.json")).json(); data = j; const at = (j.read_utc || "").replace("T", " ").slice(0, 16) + " UTC", ago = Math.max(0, Math.round((Date.now() - Date.parse(j.read_utc)) / 60000)); if ($("foot")) $("foot").textContent = "prices read " + at + (ago < 600 ? ` · ${ago} min ago · refreshed every 15 min` : ""); return j; };
   const count = (el, to, isMoney) => { const t1 = performance.now(), d = 1600; const step = (n) => { const k = Math.min(1, (n - t1) / d), e = 1 - Math.pow(1 - k, 3), v = to * e; el.textContent = isMoney ? money(v) : Math.round(v).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
   return { BRAND, ROOT, PAGES, $, esc, money, est, gpuUrl, load, count };
 })();

@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../base.css">
 </head><body data-page="galaxy">
-<header class="ph"><div class="wrap"><div class="k">THE GPU GALAXY</div><h1>Every offer, <span class="grad">one map.</span></h1><p>Each dot is a live single-GPU offer. Left is cheaper, higher is faster, bigger has more VRAM. The best deals sit top-left. Hover a dot.</p></div></header><section class="s" id="galaxy" data-orb style="padding-top:20px" style="padding-top:40px"><div class="wrap">
+<header class="ph"><div class="wrap"><div class="k">THE GPU GALAXY</div><h1>Every GPU for rent, <span class="grad">on one map.</span></h1><p>Find a good deal in seconds, no tech knowledge needed. Here is how to read it.</p></div></header><section class="s" style="padding:10px 0 0"><div class="wrap"><div class="howto rv"><div><b>1</b><span><em>One bubble</em> = one GPU you can rent right now.</span></div><div><b>2</b><span><em>Further left</em> = cheaper per hour.</span></div><div><b>3</b><span><em>Higher up</em> = faster. Speed matters most for AI.</span></div><div><b>4</b><span><em>Bigger bubble</em> = more memory, so it fits bigger AI models.</span></div></div><div class="howgoal rv">Look <span class="grad">top-left</span>: cheap and fast. Avoid the bottom-right. Touch a bubble to see what it is; click it to open that GPU.</div><div class="chips rv" id="gxm" style="margin-top:18px"></div></div></section><section class="s" id="galaxy" data-orb style="padding-top:20px" style="padding-top:40px"><div class="wrap">
  <div class="gx rv"><canvas id="gx"></canvas><div class="gxtip" id="gxtip"></div><div class="gxax gxx">price per GPU-hour →</div><div class="gxax gxy">memory speed →</div></div>
  <div class="gxleg rv" id="gxleg"></div>
 </div></section>
@@ -18,23 +18,36 @@
 /* ---------- galaxy: every offer as a dot, price vs memory speed ---------- */
 function drawGalaxy(){const c=$("gx"),g=c.getContext("2d"),tip=$("gxtip");const D=Math.min(2,devicePixelRatio||1);
  const pts=ALL.filter((r)=>(r.gpus||1)===1&&bwOf(r.gpu)&&r.price_gpu_hr<=6).map((r)=>({r,bw:bwOf(r.gpu)}));
- const COL={"Vast.ai":getComputedStyle(document.documentElement).getPropertyValue("--c").trim(),"RunPod":getComputedStyle(document.documentElement).getPropertyValue("--v").trim(),"Akash":getComputedStyle(document.documentElement).getPropertyValue("--a").trim()};
- $("gxleg").innerHTML=Object.entries(COL).map(([k,v])=>`<span><i style="background:${v}"></i>${k}</span>`).join("")+`<span style="margin-left:auto">${pts.length} offers · log scale</span>`;
+ const css=getComputedStyle(document.documentElement),COL={"Vast.ai":css.getPropertyValue("--c").trim(),"RunPod":css.getPropertyValue("--v").trim(),"Akash":css.getPropertyValue("--a").trim()},RC=css.getPropertyValue("--rc").trim();
+ let gm=null;const gmb=$("gxm");if(gmb){gmb.innerHTML=`<button data-i="-1" class="on">all GPUs</button>`+MODELS.map((m,i)=>`<button data-i="${i}">can run ${esc(m.name.replace("Llama 3.1 ","Llama ").replace("Llama 3.3 ","Llama ").replace("Qwen 2.5 ","Qwen "))} ${m.tag}</button>`).join("");
+  gmb.querySelectorAll("button").forEach((b)=>b.onclick=()=>{gm=+b.dataset.i<0?null:MODELS[+b.dataset.i];gmb.querySelectorAll("button").forEach((x)=>x.classList.toggle("on",x===b));legend()})}
+ const fits=(q)=>!gm||((q.r.vram_gb||0)>=gm.params*gm.bytes*1.2);
+ const legend=()=>{const n=pts.filter(fits).length;$("gxleg").innerHTML=Object.entries(COL).map(([k,v])=>`<span><i style="background:${v}"></i>${k}</span>`).join("")+`<span style="margin-left:auto">${gm?`${n} of ${pts.length} offers can run ${esc(gm.name)} ${gm.tag}`:pts.length+" offers"}</span>`};legend();
  let W,H,born=performance.now(),hover=null;const lx=(v)=>Math.log(v),xmin=lx(.025),xmax=lx(6.5),ymin=lx(150),ymax=lx(9000);
  const size=()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};size();addEventListener("resize",size);
- const P=(q)=>[60+(lx(q.r.price_gpu_hr)-xmin)/(xmax-xmin)*(W-100),H-50-(lx(q.bw)-ymin)/(ymax-ymin)*(H-90)];
- pts.forEach((q,i)=>{q.d=i*12+Math.random()*300;q.ph=Math.random()*6.28});
- c.onmousemove=(e)=>{const b=c.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=400;for(const q of pts){const [x,y]=P(q),d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;best=q}}hover=best;
-  if(best){const [x,y]=P(best);tip.style.opacity=1;tip.style.left=Math.min(W-220,x+14)+"px";tip.style.top=Math.max(8,y-60)+"px";tip.innerHTML=`<b>${esc(best.r.gpu)}</b>${money(best.r.price_gpu_hr)}/hr · ${best.r.vram_gb} GB · ${best.bw} GB/s<br>${esc(best.r.provider)}`}else tip.style.opacity=0};
+ const X=(v)=>60+(lx(v)-xmin)/(xmax-xmin)*(W-100),Y=(v)=>H-50-(lx(v)-ymin)/(ymax-ymin)*(H-90),P=(q)=>[X(q.r.price_gpu_hr),Y(q.bw)];
+ pts.forEach((q,i)=>{q.d=i*6+Math.random()*300;q.ph=Math.random()*6.28;q.v=q.bw/q.r.price_gpu_hr});
+ const vs=pts.map((q)=>q.v).sort((a,b)=>a-b),p70=vs[Math.floor(vs.length*.7)]||1,p30=vs[Math.floor(vs.length*.3)]||1;
+ const verdict=(q)=>q.v>=p70?["GREAT DEAL","more speed per dollar than most offers"]:q.v<=p30?["PRICEY","less speed per dollar than most offers"]:["FAIR","about average speed per dollar"];
+ const cap=(q)=>{const m=MODELS.filter((m)=>(q.r.vram_gb||0)>=m.params*m.bytes*1.2).pop();return m?`big enough for ${m.name} ${m.tag}`:"for small models only"};
+ c.onmousemove=(e)=>{const b=c.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=500;for(const q of pts){if(!fits(q))continue;const [x,y]=P(q),d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;best=q}}hover=best;
+  if(best){const [x,y]=P(best),[vt,vd]=verdict(best),e1=est(best.r,MODELS[0]);tip.style.opacity=1;tip.style.left=Math.min(W-290,x+16)+"px";tip.style.top=Math.max(8,y-120)+"px";
+   tip.innerHTML=`<b>${esc(best.r.gpu)}</b><em class="vd ${vt==="GREAT DEAL"?"g":vt==="PRICEY"?"r":""}">${vt}</em> ${vd}<br>${money(best.r.price_gpu_hr)} an hour · ${best.r.vram_gb} GB memory · ${esc(best.r.provider)}<br>${e1&&e1.fit?`a small AI model can write up to ~${Math.round(e1.tps*0.75)} words a second on it`:""}<br>${cap(best)}`}else tip.style.opacity=0};
  c.onmouseleave=()=>{hover=null;tip.style.opacity=0};
+ c.onclick=()=>{if(hover)location.href=gpuUrl(hover.r.gpu)};
  const ticksX=[.05,.1,.25,.5,1,2,5],ticksY=[200,500,1000,2000,5000];
- (function f(now){const t=(now-born);g.clearRect(0,0,W,H);g.font="500 11px "+getComputedStyle(document.body).getPropertyValue("--mf");
-  g.strokeStyle="rgba(255,255,255,.06)";g.fillStyle="rgba(255,255,255,.3)";
-  for(const v of ticksX){const x=60+(lx(v)-xmin)/(xmax-xmin)*(W-100);g.beginPath();g.moveTo(x,30);g.lineTo(x,H-50);g.stroke();g.fillText("$"+v,x-10,H-30)}
-  for(const v of ticksY){const y=H-50-(lx(v)-ymin)/(ymax-ymin)*(H-90);g.beginPath();g.moveTo(60,y);g.lineTo(W-40,y);g.stroke();g.fillText(v+" GB/s",8,y+4)}
-  for(const q of pts){const k=Math.min(1,Math.max(0,(t-q.d)/700));if(!k)continue;const [x,y]=P(q),r=(3+Math.sqrt(q.r.vram_gb||8)*1.3)*(0.4+0.6*k)*(1+Math.sin(now/900+q.ph)*.06),col=COL[q.r.provider]||"#fff",on=hover===q;
-   g.globalAlpha=k*(on?1:.75);const gr=g.createRadialGradient(x,y,0,x,y,r*3);gr.addColorStop(0,col);gr.addColorStop(1,"transparent");g.fillStyle=gr;g.globalAlpha=k*.25;g.beginPath();g.arc(x,y,r*3,0,6.28);g.fill();
-   g.globalAlpha=k*(on?1:.8);g.fillStyle=col;g.beginPath();g.arc(x,y,on?r*1.5:r,0,6.28);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=2;g.stroke();g.lineWidth=1}}
+ (function f(now){const t=(now-born);g.clearRect(0,0,W,H);const mf=getComputedStyle(document.body).getPropertyValue("--mf");
+  // value zones: green top-left, red bottom-right
+  const zg=g.createRadialGradient(60,30,0,60,30,Math.max(W,H)*.75);zg.addColorStop(0,`rgba(${RC},.16)`);zg.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=zg;g.fillRect(0,0,W,H);
+  const zr=g.createRadialGradient(W-40,H-50,0,W-40,H-50,Math.max(W,H)*.6);zr.addColorStop(0,"rgba(255,90,90,.12)");zr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=zr;g.fillRect(0,0,W,H);
+  g.font="500 11px "+mf;g.strokeStyle="rgba(255,255,255,.06)";g.fillStyle="rgba(255,255,255,.3)";
+  for(const v of ticksX){const x=X(v);g.beginPath();g.moveTo(x,30);g.lineTo(x,H-50);g.stroke();g.fillText("$"+v,x-10,H-30)}
+  for(const v of ticksY){const y=Y(v);g.beginPath();g.moveTo(60,y);g.lineTo(W-40,y);g.stroke();g.fillText(v+" GB/s",8,y+4)}
+  g.font="600 13px "+mf;g.fillStyle=`rgba(${RC},.95)`;g.fillText("↖ BEST DEALS",76,54);g.font="500 11px "+mf;g.fillStyle="rgba(255,255,255,.55)";g.fillText("cheap and fast",76,72);
+  g.font="600 13px "+mf;g.fillStyle="rgba(255,120,120,.9)";const t2="PRICEY ↘";g.fillText(t2,W-60-g.measureText(t2).width,H-72);g.font="500 11px "+mf;g.fillStyle="rgba(255,255,255,.45)";const t3="costly for the speed";g.fillText(t3,W-60-g.measureText(t3).width,H-56);
+  for(const q of pts){const k=Math.min(1,Math.max(0,(t-q.d)/700));if(!k)continue;const ok=fits(q),[x,y]=P(q),r=(3+Math.sqrt(q.r.vram_gb||8)*1.3)*(0.4+0.6*k)*(1+Math.sin(now/900+q.ph)*.06),col=COL[q.r.provider]||"#fff",on=hover===q,a=ok?1:.12;
+   const gr=g.createRadialGradient(x,y,0,x,y,r*3);gr.addColorStop(0,col);gr.addColorStop(1,"transparent");g.fillStyle=gr;g.globalAlpha=k*.25*a;g.beginPath();g.arc(x,y,r*3,0,6.28);g.fill();
+   g.globalAlpha=k*(on?1:.8)*a;g.fillStyle=col;g.beginPath();g.arc(x,y,on?r*1.5:r,0,6.28);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=2;g.stroke();g.lineWidth=1}}
   g.globalAlpha=1;requestAnimationFrame(f)})(performance.now())}
 load().then((j)=>{ALL=j.rows||[];drawGalaxy()});
 })();

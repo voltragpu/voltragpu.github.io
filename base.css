@@ -184,3 +184,11 @@ nav .l.here{color:var(--c)}
  body.mopen .msheet{max-height:640px;border-top:1px solid var(--line)}.msheet a{display:block;padding:15px 28px;border-bottom:1px solid var(--line);text-decoration:none;font:500 15px var(--mf);color:var(--mute)}.msheet a.here{color:var(--c)}
  body.mopen nav{background:rgba(5,8,6,.96)}body.mopen .mnav i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}body.mopen .mnav i:nth-child(2){opacity:0}body.mopen .mnav i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}}
 @media (max-width:600px){nav .btn.p{display:none}}
+.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.howto div{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(5,8,6,.75)}
+.howto b{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--g);color:var(--bg);font:700 14px var(--hf)}
+.howto span{color:var(--mute);font-size:15px;line-height:1.45}.howto em{font-style:normal;color:var(--ink);font-weight:600}
+.howgoal{margin-top:14px;font:600 clamp(18px,2vw,24px)/1.35 var(--hf);color:var(--ink)}
+.gxtip{white-space:normal;width:280px;line-height:1.55}.gxtip .vd{font-style:normal;font:700 10.5px var(--mf);letter-spacing:.12em;padding:2px 7px;border-radius:6px;margin:4px 6px 4px 0;display:inline-block;border:1px solid var(--line2);color:var(--mute)}
+.gxtip .vd.g{color:var(--bg);background:var(--c);border-color:transparent}.gxtip .vd.r{color:#ff8a8a;border-color:rgba(255,120,120,.5)}
+@media (max-width:900px){.howto{grid-template-columns:1fr 1fr}}@media (max-width:520px){.howto{grid-template-columns:1fr}}

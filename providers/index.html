@@ -1,0 +1,22 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Providers · VOLTRA</title><meta name="description" content="Report cards for Vast.ai, RunPod and Akash from their live catalogs."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/providers/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/providers/">
+<meta property="og:title" content="Providers · VOLTRA"><meta property="og:description" content="Report cards for Vast.ai, RunPod and Akash from their live catalogs."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Providers · VOLTRA"><meta name="twitter:description" content="Report cards for Vast.ai, RunPod and Akash from their live catalogs."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="providers">
+<header class="ph"><div class="wrap"><div class="k">PROVIDER REPORT CARDS</div><h1>Who delivers <span class="grad">what they list.</span></h1><p>Every provider's live catalog today. Measured scores join each card as benches come in.</p></div></header><section class="s" id="providers" data-orb style="padding-top:20px" style="padding-top:40px"><div class="wrap">
+ <div class="pv" id="pv"></div>
+</div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+function drawProviders(){const P={};for(const r of ALL){const p=P[r.provider]||(P[r.provider]={n:0,g:new Set(),low:1e9,big:0});p.n++;p.g.add(r.gpu);p.low=Math.min(p.low,r.price_gpu_hr);p.big=Math.max(p.big,r.vram_gb||0)}
+ $("pv").innerHTML=Object.entries(P).map(([n,p])=>`<div class="pc rv in"><div class="ring"></div><div class="k">${esc(n.toUpperCase())}</div><h3 style="margin:12px 0 14px">${esc(n)}</h3><div class="row"><span>live offers</span><b>${p.n}</b></div><div class="row"><span>GPU models</span><b>${p.g.size}</b></div><div class="row"><span>from</span><b>${money(p.low)}/hr</b></div><div class="row"><span>largest card</span><b>${p.big} GB</b></div><div class="grade">MEASURED SCORE · AWAITING BENCHES</div></div>`).join("")}
+load().then((j)=>{ALL=j.rows||[];drawProviders();FX.tilt()});
+})();
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market · VOLTRA</title><meta name="description" content="Every live GPU offer from Vast.ai, RunPod and Akash, sortable by price, cost per million tokens and speed."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/market/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/market/">
+<meta property="og:title" content="Market · VOLTRA"><meta property="og:description" content="Every live GPU offer from Vast.ai, RunPod and Akash, sortable by price, cost per million tokens and speed."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Market · VOLTRA"><meta name="twitter:description" content="Every live GPU offer from Vast.ai, RunPod and Akash, sortable by price, cost per million tokens and speed."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="market">
+<header class="ph"><div class="wrap"><div class="k">THE MARKET</div><h1>Every GPU offer. <span class="grad">Sorted by what you get.</span></h1><p>All live offers from Vast.ai, RunPod and Akash. Sort by the hourly price, or by what matters more: the cost of a million tokens and the speed for the model you pick.</p></div></header>
+<section class="s" style="padding-top:10px" data-orb><div class="wrap">
+ <div class="mstats rv"><div><b id="sO">0</b><span>live offers</span></div><div><b id="sG">0</b><span>GPU models</span></div><div><b id="sL">$0</b><span>cheapest GPU-hour</span></div><div><b id="sB">$0</b><span>best $ per 1M tokens</span></div></div>
+ <div class="mfil rv"><input id="q" placeholder="search a GPU: 4090, H100, A100…" autocomplete="off"><select id="fv"><option value="0">any VRAM</option><option>8</option><option>16</option><option>24</option><option>48</option><option>80</option></select><select id="fp"><option value="">all providers</option><option>Vast.ai</option><option>RunPod</option><option>Akash</option></select><input id="fm" placeholder="max $/hr" inputmode="decimal"><select id="fmod"></select><select id="fs"><option value="usd">sort: $ per 1M tokens</option><option value="price">sort: $ per hour</option><option value="tps">sort: fastest</option><option value="vram">sort: most VRAM</option></select></div>
+ <div class="mtab rv" id="mt"></div>
+ <div class="mmore"><span id="mcount"></span><button id="mbtn" type="button">Show more</button></div>
+</div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+
+let shown=40,mod=MODELS[0];
+$("fmod").innerHTML=MODELS.map((m,i)=>`<option value="${i}">model: ${esc(m.name)} ${m.tag}</option>`).join("");
+const sorters={usd:(a,b)=>(a.e?.usdM??1e9)-(b.e?.usdM??1e9)||a.r.price_gpu_hr-b.r.price_gpu_hr,price:(a,b)=>a.r.price_gpu_hr-b.r.price_gpu_hr,tps:(a,b)=>(b.e?.tps??-1)-(a.e?.tps??-1),vram:(a,b)=>(b.r.vram_gb||0)-(a.r.vram_gb||0)||a.r.price_gpu_hr-b.r.price_gpu_hr};
+function draw(anim){const q=$("q").value.toLowerCase().replace(/\s+/g,""),v=+$("fv").value||0,p=$("fp").value,mx=parseFloat($("fm").value)||0,s=$("fs").value;mod=MODELS[+$("fmod").value];
+ const rows=ALL.filter((r)=>(!q||r.gpu.toLowerCase().replace(/\s+/g,"").includes(q))&&(!v||(r.vram_gb||0)>=v)&&(!p||r.provider===p)&&(!mx||r.price_gpu_hr<=mx)).map((r)=>{const e=(r.gpus||1)===1?est(r,mod):null;return{r,e:e&&e.fit?e:null}}).sort(sorters[s]);
+ $("mt").innerHTML=`<div class="mrow h"><span>GPU</span><span class="x">VRAM</span><span>$ / hour</span><span class="x">est. tok/s</span><span class="x">provider</span><span>$ per 1M tok</span><span></span></div>`+rows.slice(0,shown).map((x,i)=>`<div class="mrow${anim?" enter":""}" style="animation-delay:${Math.min(i,20)*25}ms"><span class="g"><a href="${gpuUrl(x.r.gpu)}">${(x.r.gpus||1)>1?x.r.gpus+"× ":""}${esc(x.r.gpu)}</a><small>${esc(x.r.region||x.r.kind||"")}</small></span><span class="m x">${x.r.vram_gb?x.r.vram_gb+" GB":"–"}</span><span class="pr">${money(x.r.price_gpu_hr)}</span><span class="m x">${x.e?Math.round(x.e.tps):"–"}</span><span class="m x">${esc(x.r.provider)}</span><span class="bt ${x.e?"grad":""}">${x.e?money(x.e.usdM):"doesn't fit"}</span><a class="go" href="${esc(x.r.link)}" target="_blank" rel="noopener nofollow">open ↗</a></div>`).join("")||`<div class="mrow"><span class="g">Nothing matches. Loosen a filter.</span></div>`;
+ $("mcount").textContent=`${rows.length} offers match · showing ${Math.min(shown,rows.length)}`;$("mbtn").style.display=rows.length>shown?"":"none"}
+["q","fv","fp","fm","fmod","fs"].forEach((k)=>$(k).addEventListener("input",()=>{shown=40;draw(true)}));$("mbtn").onclick=()=>{shown+=60;draw(false)};
+load().then((j)=>{ALL=j.rows||[];const qs=new URLSearchParams(location.search);if(qs.get("q"))$("q").value=qs.get("q");
+ const best=ALL.filter((r)=>(r.gpus||1)===1).map((r)=>est(r,MODELS[0])).filter((e)=>e&&e.fit).reduce((m,e)=>Math.min(m,e.usdM),1e9);
+ count($("sO"),ALL.length);count($("sG"),new Set(ALL.map((r)=>r.gpu)).size);count($("sL"),ALL.reduce((m,r)=>Math.min(m,r.price_gpu_hr),1e9),true);count($("sB"),best,true);draw(true)});
+
+})();
+</script>
+</body></html>

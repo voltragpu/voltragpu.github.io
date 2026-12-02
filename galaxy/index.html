@@ -1,0 +1,42 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galaxy · VOLTRA</title><meta name="description" content="Every live GPU offer on one map: price against memory speed, sized by VRAM."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/galaxy/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/galaxy/">
+<meta property="og:title" content="Galaxy · VOLTRA"><meta property="og:description" content="Every live GPU offer on one map: price against memory speed, sized by VRAM."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Galaxy · VOLTRA"><meta name="twitter:description" content="Every live GPU offer on one map: price against memory speed, sized by VRAM."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="galaxy">
+<header class="ph"><div class="wrap"><div class="k">THE GPU GALAXY</div><h1>Every offer, <span class="grad">one map.</span></h1><p>Each dot is a live single-GPU offer. Left is cheaper, higher is faster, bigger has more VRAM. The best deals sit top-left. Hover a dot.</p></div></header><section class="s" id="galaxy" data-orb style="padding-top:20px" style="padding-top:40px"><div class="wrap">
+ <div class="gx rv"><canvas id="gx"></canvas><div class="gxtip" id="gxtip"></div><div class="gxax gxx">price per GPU-hour →</div><div class="gxax gxy">memory speed →</div></div>
+ <div class="gxleg rv" id="gxleg"></div>
+</div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+/* ---------- galaxy: every offer as a dot, price vs memory speed ---------- */
+function drawGalaxy(){const c=$("gx"),g=c.getContext("2d"),tip=$("gxtip");const D=Math.min(2,devicePixelRatio||1);
+ const pts=ALL.filter((r)=>(r.gpus||1)===1&&bwOf(r.gpu)&&r.price_gpu_hr<=6).map((r)=>({r,bw:bwOf(r.gpu)}));
+ const COL={"Vast.ai":getComputedStyle(document.documentElement).getPropertyValue("--c").trim(),"RunPod":getComputedStyle(document.documentElement).getPropertyValue("--v").trim(),"Akash":getComputedStyle(document.documentElement).getPropertyValue("--a").trim()};
+ $("gxleg").innerHTML=Object.entries(COL).map(([k,v])=>`<span><i style="background:${v}"></i>${k}</span>`).join("")+`<span style="margin-left:auto">${pts.length} offers · log scale</span>`;
+ let W,H,born=performance.now(),hover=null;const lx=(v)=>Math.log(v),xmin=lx(.025),xmax=lx(6.5),ymin=lx(150),ymax=lx(9000);
+ const size=()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};size();addEventListener("resize",size);
+ const P=(q)=>[60+(lx(q.r.price_gpu_hr)-xmin)/(xmax-xmin)*(W-100),H-50-(lx(q.bw)-ymin)/(ymax-ymin)*(H-90)];
+ pts.forEach((q,i)=>{q.d=i*12+Math.random()*300;q.ph=Math.random()*6.28});
+ c.onmousemove=(e)=>{const b=c.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=400;for(const q of pts){const [x,y]=P(q),d=(x-mx)**2+(y-my)**2;if(d<bd){bd=d;best=q}}hover=best;
+  if(best){const [x,y]=P(best);tip.style.opacity=1;tip.style.left=Math.min(W-220,x+14)+"px";tip.style.top=Math.max(8,y-60)+"px";tip.innerHTML=`<b>${esc(best.r.gpu)}</b>${money(best.r.price_gpu_hr)}/hr · ${best.r.vram_gb} GB · ${best.bw} GB/s<br>${esc(best.r.provider)}`}else tip.style.opacity=0};
+ c.onmouseleave=()=>{hover=null;tip.style.opacity=0};
+ const ticksX=[.05,.1,.25,.5,1,2,5],ticksY=[200,500,1000,2000,5000];
+ (function f(now){const t=(now-born);g.clearRect(0,0,W,H);g.font="500 11px "+getComputedStyle(document.body).getPropertyValue("--mf");
+  g.strokeStyle="rgba(255,255,255,.06)";g.fillStyle="rgba(255,255,255,.3)";
+  for(const v of ticksX){const x=60+(lx(v)-xmin)/(xmax-xmin)*(W-100);g.beginPath();g.moveTo(x,30);g.lineTo(x,H-50);g.stroke();g.fillText("$"+v,x-10,H-30)}
+  for(const v of ticksY){const y=H-50-(lx(v)-ymin)/(ymax-ymin)*(H-90);g.beginPath();g.moveTo(60,y);g.lineTo(W-40,y);g.stroke();g.fillText(v+" GB/s",8,y+4)}
+  for(const q of pts){const k=Math.min(1,Math.max(0,(t-q.d)/700));if(!k)continue;const [x,y]=P(q),r=(3+Math.sqrt(q.r.vram_gb||8)*1.3)*(0.4+0.6*k)*(1+Math.sin(now/900+q.ph)*.06),col=COL[q.r.provider]||"#fff",on=hover===q;
+   g.globalAlpha=k*(on?1:.75);const gr=g.createRadialGradient(x,y,0,x,y,r*3);gr.addColorStop(0,col);gr.addColorStop(1,"transparent");g.fillStyle=gr;g.globalAlpha=k*.25;g.beginPath();g.arc(x,y,r*3,0,6.28);g.fill();
+   g.globalAlpha=k*(on?1:.8);g.fillStyle=col;g.beginPath();g.arc(x,y,on?r*1.5:r,0,6.28);g.fill();if(on){g.strokeStyle="#fff";g.lineWidth=2;g.stroke();g.lineWidth=1}}
+  g.globalAlpha=1;requestAnimationFrame(f)})(performance.now())}
+load().then((j)=>{ALL=j.rows||[];drawGalaxy()});
+})();
+</script>
+</body></html>

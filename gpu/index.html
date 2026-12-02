@@ -1,0 +1,40 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU · VOLTRA</title><meta name="description" content="One GPU: live offers, price spread and speed ceiling for popular models."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/gpu/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/gpu/">
+<meta property="og:title" content="GPU · VOLTRA"><meta property="og:description" content="One GPU: live offers, price spread and speed ceiling for popular models."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GPU · VOLTRA"><meta name="twitter:description" content="One GPU: live offers, price spread and speed ceiling for popular models."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="gpu">
+<header class="ph"><div class="wrap"><div class="k">GPU</div><h1 id="gn">Loading…</h1><p id="gsub"></p></div></header>
+<section class="s" style="padding-top:10px" data-orb><div class="wrap">
+ <div class="gtop"><div class="gcard rv"><h3>The card</h3><div class="gspec"><div><b id="gv">–</b><span>VRAM</span></div><div><b id="gb">–</b><span>memory GB/s</span></div><div><b id="gl">–</b><span>cheapest / hr</span></div></div></div>
+  <div class="gcard rv"><h3>Price spread today</h3><div id="gsp" style="color:var(--mute)"></div></div></div>
+ <div class="gtop" style="margin-top:22px"><div class="gcard rv"><h3>Speed ceiling by model</h3><div class="gmod" id="gm"></div></div>
+  <div class="gcard rv"><h3>Every offer for this card</h3><div class="mtab" id="go" style="border:0;background:none"></div></div></div>
+ <div class="glist rv" id="gall"></div>
+</div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+
+const name=new URLSearchParams(location.search).get("name")||"RTX 4090";
+load().then((j)=>{ALL=j.rows||[];const R=ALL.filter((r)=>r.gpu===name).sort((a,b)=>a.price_gpu_hr-b.price_gpu_hr);document.title=name+" · "+G.BRAND;
+ $("gn").innerHTML=`<span class="grad">${esc(name)}</span>`;
+ if(!R.length){$("gsub").textContent="No live offer for this card right now.";}
+ else{const one=R.filter((r)=>(r.gpus||1)===1),lo=R[0],bw=bwOf(name);
+  $("gsub").textContent=`${R.length} live offer${R.length>1?"s":""} across ${new Set(R.map((r)=>r.provider)).size} provider(s). Prices per GPU-hour, read from the providers.`;
+  $("gv").textContent=(lo.vram_gb||"–")+" GB";$("gb").textContent=bw||"–";$("gl").textContent=money(lo.price_gpu_hr);
+  const hi=R[R.length-1];$("gsp").innerHTML=R.length>1?`<p style="margin:0 0 14px">From <b style="color:var(--ink)">${money(lo.price_gpu_hr)}</b> on ${esc(lo.provider)} to <b style="color:var(--ink)">${money(hi.price_gpu_hr)}</b> on ${esc(hi.provider)}: <b class="grad">${(hi.price_gpu_hr/lo.price_gpu_hr).toFixed(1)}×</b>.</p><div class="gbar"><i data-w="100"></i></div>`:"<p>Only one offer today.</p>";
+  const base=one[0]||lo;const ms=MODELS.map((m)=>({m,e:est(base,m)}));const top=Math.max(1,...ms.map((x)=>x.e&&x.e.fit?x.e.tps:0));
+  $("gm").innerHTML=ms.map((x)=>`<div><span>${esc(x.m.name)} ${x.m.tag}</span><b>${x.e&&x.e.fit?Math.round(x.e.tps)+" tok/s":"doesn't fit"}</b><b class="${x.e&&x.e.fit?"grad":""}">${x.e&&x.e.fit?money(x.e.usdM)+" / 1M":"–"}</b>${x.e&&x.e.fit?`<div class="gbar" style="grid-column:1/-1;margin-top:0"><i data-w="${(x.e.tps/top*100).toFixed(1)}"></i></div>`:""}</div>`).join("");
+  $("go").innerHTML=R.map((r)=>`<div class="mrow" style="grid-template-columns:1.3fr 1fr 1fr 90px;padding:12px 0"><span class="g">${(r.gpus||1)>1?r.gpus+"× ":""}${esc(r.provider)}<small>${esc(r.region||r.kind||"")}</small></span><span class="pr">${money(r.price_gpu_hr)}/hr</span><span class="m">${r.reliability!=null?r.reliability+"% reliable":esc(r.kind||"")}</span><a class="go" href="${esc(r.link)}" target="_blank" rel="noopener nofollow">open ↗</a></div>`).join("");
+  setTimeout(()=>document.querySelectorAll(".gbar i").forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+"%",i*120)),400)}
+ const names=[...new Set(ALL.filter((r)=>bwOf(r.gpu)).sort((a,b)=>(b.vram_gb||0)-(a.vram_gb||0)).map((r)=>r.gpu))];
+ $("gall").innerHTML=names.map((n)=>`<a href="${gpuUrl(n)}"${n===name?' style="color:var(--c);border-color:var(--c)"':""}>${esc(n)}</a>`).join("");FX.reveal();FX.tilt()});
+
+})();
+</script>
+</body></html>

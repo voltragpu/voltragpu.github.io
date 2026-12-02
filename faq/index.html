@@ -1,0 +1,26 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ · VOLTRA</title><meta name="description" content="Straight answers about prices, speed estimates and the bench."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/faq/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/faq/">
+<meta property="og:title" content="FAQ · VOLTRA"><meta property="og:description" content="Straight answers about prices, speed estimates and the bench."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="FAQ · VOLTRA"><meta name="twitter:description" content="Straight answers about prices, speed estimates and the bench."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="faq">
+<header class="ph"><div class="wrap"><div class="k">QUESTIONS</div><h1>Straight <span class="grad">answers.</span></h1><p>How the prices are read, how the speed is estimated, and what the bench does.</p></div></header><section class="s" id="faq" style="padding-top:20px" style="padding-top:40px"><div class="wrap">
+ <div class="faq rv">
+  <details><summary>Where do the prices come from?</summary><p>From the public APIs of Vast.ai, RunPod and Akash: live marketplace offers, catalog prices and the network median. Every price is per GPU per hour, before storage and bandwidth.</p></details>
+  <details><summary>How is the speed estimated?</summary><p>Writing text is limited by how fast a GPU can read the model's weights from memory. So the ceiling is the card's memory bandwidth divided by the size of the weights. Real speed lands below it; the bench measures the real number.</p></details>
+  <details><summary>Do you rent the GPUs?</summary><p>No. You rent on the provider's own site, at the provider's price. We read the market and measure the cards.</p></details>
+  <details><summary>What does the bench send anywhere?</summary><p>Nothing by itself. It prints the report and saves it as a file with its fingerprint. Publishing a result is your choice.</p></details>
+  <details><summary>Why rank by cost per million tokens?</summary><p>Because that's what you're really buying. A card at half the hourly price but a third of the speed costs more per answer.</p></details>
+ </div>
+</div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+
+})();
+</script>
+</body></html>

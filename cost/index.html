@@ -1,0 +1,32 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost · VOLTRA</title><meta name="description" content="Your daily tokens, your monthly GPU bill, on the cheapest card that fits."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/cost/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/cost/">
+<meta property="og:title" content="Cost · VOLTRA"><meta property="og:description" content="Your daily tokens, your monthly GPU bill, on the cheapest card that fits."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cost · VOLTRA"><meta name="twitter:description" content="Your daily tokens, your monthly GPU bill, on the cheapest card that fits."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="cost">
+<header class="ph"><div class="wrap"><div class="k">WHAT IT COSTS A MONTH</div><h1>Your traffic, <span class="grad">your bill.</span></h1><p>How many tokens a day will you serve? The cheapest card that fits the model, running as many hours as that traffic needs at its speed ceiling.</p></div></header><section class="s" id="cost" style="padding-top:20px" style="padding-top:40px"><div class="wrap">
+ <div class="cost rv">
+  <div class="costc"><div class="fitr"><span>tokens a day</span><b id="cT">5M</b></div><input type="range" id="costT" min="0" max="100" value="45">
+   <div class="fitq" id="costM"></div></div>
+  <div class="costo"><div class="cbig"><span>about</span><b id="cUsd">$0</b><span>a month</span></div><div class="crow" id="cRows"></div></div>
+ </div>
+</div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+/* ---------- monthly cost ---------- */
+let costM=MODELS[0];const tokOf=(v)=>Math.round(Math.pow(10,4+v/100*5));
+function drawCost(){const T=tokOf(+$("costT").value),f=(n)=>n>=1e9?(n/1e9).toFixed(1)+"B":n>=1e6?(n/1e6).toFixed(n<1e7?1:0)+"M":Math.round(n/1e3)+"K";$("cT").textContent=f(T);
+ let b=null;for(const r of ALL){if((r.gpus||1)!==1)continue;const e=est(r,costM);if(!e||!e.fit)continue;if(!b||e.usdM<b.e.usdM)b={r,e}}
+ if(!b){$("cUsd").textContent="–";$("cRows").innerHTML="";return}
+ const hrs=Math.min(24,T/(b.e.tps*3600)),month=hrs*30*b.r.price_gpu_hr;$("cUsd").textContent=month<10?"$"+month.toFixed(2):"$"+Math.round(month).toLocaleString("en-US");
+ $("cRows").innerHTML=`<div><span>card</span><b>${esc(b.r.gpu)} · ${esc(b.r.provider)}</b></div><div><span>price</span><b>${money(b.r.price_gpu_hr)}/hr</b></div><div><span>speed ceiling</span><b>${Math.round(b.e.tps)} tok/s</b></div><div><span>hours a day</span><b>${hrs>=24?"24 (one card is full)":hrs.toFixed(1)}</b></div><div><span>per 1M tokens</span><b>${money(b.e.usdM)}</b></div>`}
+function wireTools(){$("costM").innerHTML=MODELS.map((m,i)=>`<button data-i="${i}" class="${i?"":"on"}">${esc(m.name.replace("Llama 3.1 ","L").replace("Llama 3.3 ","L").replace("Qwen 2.5 ","Q"))} ${m.tag}</button>`).join("");$("costM").querySelectorAll("button").forEach((b)=>b.onclick=()=>{costM=MODELS[+b.dataset.i];$("costM").querySelectorAll("button").forEach((x)=>x.classList.toggle("on",x===b));drawCost()});$("costT").oninput=drawCost;drawCost()}
+load().then((j)=>{ALL=j.rows||[];wireTools();FX.tilt()});
+})();
+</script>
+</body></html>

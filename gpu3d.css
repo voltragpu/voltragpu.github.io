@@ -1,0 +1,44 @@
+/* The hero graphics card, built in CSS 3D: shroud with spinning fans, RGB strip, heatsink fins, PCB edge with PCIe fingers. */
+.rig{position:absolute;right:-2%;top:50%;width:min(760px,58vw);aspect-ratio:760/520;transform:translateY(-50%);perspective:1600px;z-index:1;pointer-events:none}
+.card3d{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(18deg) rotateY(-28deg) rotateZ(4deg);transition:transform .25s ease-out}
+.cw{--W:640px;--H:250px;--T:64px;position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);margin:calc(var(--H)/-2) 0 0 calc(var(--W)/-2);transform-style:preserve-3d;transform:scale(var(--s,1))}
+.face{position:absolute;backface-visibility:hidden}
+.front{inset:0;transform:translateZ(calc(var(--T)/2));border-radius:18px;background:linear-gradient(160deg,#1b221d 0%,#0c110e 45%,#070a08 100%);border:1px solid rgba(var(--rc),.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 -40px 80px rgba(0,0,0,.6);overflow:hidden}
+.front:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px)}
+.front .shine{position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.10) 50%,transparent 60%);animation:sweep 5.5s ease-in-out infinite}
+@keyframes sweep{0%,25%{transform:translateX(-50%)}75%,100%{transform:translateX(50%)}}
+.fans{position:absolute;inset:18px 24px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:center}
+.fan{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#050706 58%,#121813 60%,#0a0e0b 70%);box-shadow:inset 0 0 0 2px rgba(var(--rc),.22),0 0 30px rgba(var(--rc),.10)}
+.fan:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;border-top-color:rgba(var(--rc),.9);border-right-color:rgba(var(--rc),.35);animation:spin 2.4s linear infinite;filter:drop-shadow(0 0 6px rgba(var(--rc),.8))}
+.fan svg{position:absolute;inset:6%;width:88%;height:88%;animation:spin .55s linear infinite}
+.fan:nth-child(2) svg{animation-duration:.48s}.fan:nth-child(3) svg{animation-duration:.6s}
+.fan .hub{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a332d,#0b0f0c);box-shadow:0 0 0 1px rgba(var(--rc),.4),0 0 14px rgba(var(--rc),.5)}
+.fan .hub:after{content:"V";position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--hf);color:rgba(var(--rc),.95)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rgb{position:absolute;left:24px;right:24px;bottom:12px;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--c),var(--v),var(--c));background-size:200% 100%;animation:rgbm 3s linear infinite;box-shadow:0 0 18px rgba(var(--rc),.9)}
+@keyframes rgbm{to{background-position:200% 0}}
+.brandplate{position:absolute;right:26px;top:10px;font:600 10px var(--mf);letter-spacing:.3em;color:rgba(var(--rc),.75)}
+.back{inset:0;transform:rotateY(180deg) translateZ(calc(var(--T)/2));border-radius:18px;background:linear-gradient(160deg,#151a17,#060807);border:1px solid rgba(255,255,255,.06)}
+.top{left:0;width:var(--W);height:var(--T);top:calc(var(--T)/-2);transform:rotateX(90deg);border-radius:10px;background:repeating-linear-gradient(90deg,#2b342e 0 3px,#0b0f0c 3px 9px);box-shadow:inset 0 0 0 1px rgba(var(--rc),.18)}
+.top b{position:absolute;left:24px;top:50%;transform:translateY(-50%);font:700 15px var(--hf);letter-spacing:.24em;color:rgba(var(--rc),1);text-shadow:0 0 12px rgba(var(--rc),.9);background:rgba(5,8,6,.85);padding:4px 10px;border-radius:6px}
+.bottom{left:0;width:var(--W);height:var(--T);bottom:calc(var(--T)/-2);transform:rotateX(-90deg);border-radius:10px;background:linear-gradient(90deg,#0d3b22,#0a2a19);box-shadow:inset 0 0 0 1px rgba(var(--rc),.25)}
+.bottom:before{content:"";position:absolute;left:28%;width:46%;top:22%;height:56%;background:repeating-linear-gradient(90deg,#e7c25a 0 4px,transparent 4px 7px);opacity:.9;filter:drop-shadow(0 0 4px rgba(231,194,90,.5))}
+.left{top:0;height:var(--H);width:var(--T);left:calc(var(--T)/-2);transform:rotateY(-90deg);border-radius:10px;background:linear-gradient(180deg,#bfc6cf,#7d858f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.left:before{content:"";position:absolute;left:18%;right:18%;top:16%;height:16%;border-radius:4px;background:#0b0e12;box-shadow:0 44px 0 #0b0e12,0 88px 0 #0b0e12,0 132px 0 #0b0e12}
+.right{top:0;height:var(--H);width:var(--T);right:calc(var(--T)/-2);transform:rotateY(90deg);border-radius:10px;background:repeating-linear-gradient(0deg,#27302a 0 3px,#0a0e0b 3px 8px)}
+.floor{position:absolute;left:50%;top:78%;width:70%;height:30%;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(var(--rc),.35),transparent 70%);filter:blur(30px);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55;transform:translateX(-50%) scale(1.08)}}
+/* HUD callouts pinned around the card */
+.hud{position:absolute;inset:0;pointer-events:none}
+.call{position:absolute;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
+.hero.in .call{opacity:1;transform:none}
+.call i{display:block;width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--c))}
+.call.r{flex-direction:row-reverse}.call.r i{background:linear-gradient(90deg,var(--c),transparent)}
+.call div{background:rgba(5,8,6,.82);border:1px solid rgba(var(--rc),.35);border-radius:12px;padding:8px 12px;backdrop-filter:blur(8px);box-shadow:0 0 30px rgba(var(--rc),.12)}
+.call b{display:block;font:600 16px var(--hf);color:var(--ink)}.call span{font:500 10px var(--mf);letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.call em{position:absolute;left:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:pulse 1.8s infinite}.call.r em{left:auto;right:-5px}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+/* data streams flowing into the card */
+#streams{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+@media (max-width:900px){.rig{position:relative;right:auto;top:auto;transform:none;width:100%;margin:0 0 -30px;order:-1;height:250px;aspect-ratio:auto}.cw{--s:.54}.call{display:none}}
+@media (max-width:420px){.cw{--s:.46}}

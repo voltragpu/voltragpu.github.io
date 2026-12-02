@@ -1,0 +1,34 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will it fit · VOLTRA</title><meta name="description" content="Slide your model size and see which GPUs can hold it, and the cheapest that can."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/fit/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/fit/">
+<meta property="og:title" content="Will it fit · VOLTRA"><meta property="og:description" content="Slide your model size and see which GPUs can hold it, and the cheapest that can."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Will it fit · VOLTRA"><meta name="twitter:description" content="Slide your model size and see which GPUs can hold it, and the cheapest that can."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="fit">
+<header class="ph"><div class="wrap"><div class="k">WILL IT FIT?</div><h1>Slide your model. <span class="grad">Watch the GPUs drop out.</span></h1><p>Weights plus 20% for cache. Cards that can't hold it go dark; the cheapest that can is lit.</p></div></header><section class="s" id="fit" data-orb style="padding-top:20px" style="padding-top:40px"><div class="wrap">
+ <div class="fit rv">
+  <div class="fitc"><div class="fitr"><span>model size</span><b id="fP">70B</b></div><input type="range" id="fitP" min="1" max="405" value="70">
+   <div class="fitq" id="fitQ"><button data-b="2">fp16</button><button data-b="1">int8</button><button data-b="0.5" class="on">int4</button></div>
+   <div class="fitbig"><b id="fNeed">42</b><span>GB of VRAM needed</span></div>
+   <div class="fitbest" id="fBest"></div></div>
+  <div class="fitg" id="fitG"></div>
+ </div>
+</div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+/* ---------- fit slider ---------- */
+let fitB=.5;function drawFit(){const P=+$("fitP").value,need=Math.round(P*fitB*1.2*10)/10;$("fP").textContent=P+"B";$("fNeed").textContent=need;
+ const best=new Map();for(const r of ALL){if((r.gpus||1)!==1||!r.vram_gb)continue;if(!best.has(r.gpu)||best.get(r.gpu).price_gpu_hr>r.price_gpu_hr)best.set(r.gpu,r)}
+ const L0=[...best.values()].filter((r)=>bwOf(r.gpu)).sort((a,b)=>b.vram_gb-a.vram_gb||a.price_gpu_hr-b.price_gpu_hr);const Lall=L0;const L=(L0.length<=36?L0:Array.from({length:36},(_,i)=>L0[Math.round(i*(L0.length-1)/35)]));const ok=Lall.filter((r)=>r.vram_gb>=need).sort((a,b)=>a.price_gpu_hr-b.price_gpu_hr);const win=ok[0];if(win&&!L.includes(win)){L.pop();L.push(win);L.sort((a,b)=>b.vram_gb-a.vram_gb)}
+ $("fBest").innerHTML=win?`Cheapest single card that fits: <b>${esc(win.gpu)}</b> at <b>${money(win.price_gpu_hr)}/hr</b> on ${esc(win.provider)}. ${ok.length} of ${Lall.length} GPU models fit.`:`No single card on offer holds ${need} GB. Split it across several GPUs.`;
+ $("fitG").innerHTML=L.map((r)=>`<div class="fg" data-v="${r.vram_gb}" data-g="${esc(r.gpu)}"><b>${esc(r.gpu)}</b><span>${r.vram_gb} GB</span><em>${money(r.price_gpu_hr)}/hr</em></div>`).join("");
+ $("fitG").querySelectorAll(".fg").forEach((el)=>{el.classList.toggle("off",+el.dataset.v<need);el.classList.toggle("win",!!win&&el.dataset.g===win.gpu)})}
+function wireTools(){$("fitP").oninput=drawFit;$("fitQ").querySelectorAll("button").forEach((b)=>b.onclick=()=>{fitB=+b.dataset.b;$("fitQ").querySelectorAll("button").forEach((x)=>x.classList.toggle("on",x===b));drawFit()});drawFit()}
+load().then((j)=>{ALL=j.rows||[];wireTools();FX.tilt()});
+})();
+</script>
+</body></html>

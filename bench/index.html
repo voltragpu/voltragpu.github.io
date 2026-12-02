@@ -1,0 +1,38 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bench · VOLTRA</title><meta name="description" content="One command on the GPU you rented measures what the listing can't promise."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/bench/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/bench/">
+<meta property="og:title" content="Bench · VOLTRA"><meta property="og:description" content="One command on the GPU you rented measures what the listing can't promise."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bench · VOLTRA"><meta name="twitter:description" content="One command on the GPU you rented measures what the listing can't promise."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="bench">
+<header class="ph"><div class="wrap"><div class="k">THE BENCH</div><h1>Don't trust the label. <span class="grad">Measure it.</span></h1><p>One command on the GPU you rented. It measures what the listing can't promise, and leaves a fingerprint anyone can check.</p></div></header><section class="s" id="bench" style="padding-top:20px"><div class="wrap">
+ <div class="bench">
+  <div class="term rv"><div class="tb"><i></i><i></i><i></i><span style="margin-left:auto;font:500 10.5px 'JetBrains Mono';letter-spacing:.18em;color:var(--dim)">EXAMPLE RUN</span></div><pre id="tty"></pre></div>
+  <div><div class="steps" id="steps">
+   <div class="st rv"><span class="no">01</span><div><b>Copy one line</b><p>Paste it into the machine you rented. Nothing to sign up for.</p></div></div>
+   <div class="st rv"><span class="no">02</span><div><b>It measures</b><p>Compute, memory speed, usable VRAM, heat and power limits, disk and network.</p></div></div>
+   <div class="st rv"><span class="no">03</span><div><b>You get a report</b><p>Each number next to the card's spec, with a score out of 100.</p></div></div>
+   <div class="st rv"><span class="no">04</span><div><b>A fingerprint on chain <em>SOON</em></b><p>The report's hash goes on Robinhood Chain, so nobody can quietly change it later.</p></div></div>
+  </div><div class="hash rv">example fingerprint · <b id="hash">0x0000000000000000000000000000000000000000000000000000000000000000</b></div></div>
+ </div>
+</div></section><section class="s" style="padding-top:0"><div class="wrap"><div class="gcard rv"><h3>Run it</h3><pre class="mono" style="margin:0;white-space:pre-wrap;color:var(--c);font-size:14px">curl -fsSL https://voltragpu.com/bench/bench.sh | bash</pre><p style="color:var(--mute);margin:14px 0 0">Needs an NVIDIA GPU with nvidia-smi and Python 3. With PyTorch installed it also runs the compute and memory tests. The report is printed and saved as gpubench-report.json with its sha256 fingerprint. <a href="../bench/bench.py" style="color:var(--c)">Read the script</a>.</p></div></div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+/* ---------- bench terminal: types itself when it scrolls into view ---------- */
+const LINES=[["c","$ curl -sL <site>/bench.sh | bash"],["d","detecting GPU…"],["","  NVIDIA GeForce RTX 4090 · 24 GB · driver 560"],["d","compute ......"],["v","  fp16 matmul        152.6 TFLOPS   (spec 165)   92%"],["d","memory ......"],["v","  bandwidth          941 GB/s       (spec 1008)  93%"],["v","  usable VRAM        23.6 GB        (spec 24)    98%"],["d","thermals ......"],["a","  peak 71°C · power cap 450 W · no throttling"],["d","host ......"],["","  disk read 2.9 GB/s · download 1.4 Gb/s · not shared"],["c","score 93 / 100"],["d","report fingerprint sha256 …"]];
+const tty=$("tty");let started=false;
+const ioT=new IntersectionObserver((es)=>{if(es[0].isIntersecting&&!started){started=true;run()}},{threshold:.3});ioT.observe(tty);
+async function run(){let html="";const steps=document.querySelectorAll("#steps .st");
+ for(let i=0;i<LINES.length;i++){const [cls,txt]=LINES[i];let cur="";for(const ch of txt){cur+=ch;tty.innerHTML=html+`<span class="${cls}">${esc(cur)}</span><span class="cur"></span>`;await new Promise((r)=>setTimeout(r,i===0?28:9))}
+  html+=`<span class="${cls}">${esc(txt)}</span>\n`;if(i===0)steps[0].classList.add("lit");if(i===3)steps[1].classList.add("lit");if(i===12)steps[2].classList.add("lit");await new Promise((r)=>setTimeout(r,i===0?500:160))}
+ tty.innerHTML=html+`<span class="cur"></span>`;steps[3].classList.add("lit");
+ const H="0123456789abcdef",target=Array.from(crypto.getRandomValues(new Uint8Array(32))).map((b)=>b.toString(16).padStart(2,"0")).join("");let k=0;
+ const tm=setInterval(()=>{k++;$("hash").textContent="0x"+target.split("").map((c,i)=>i<k*2?c:H[Math.random()*16|0]).join("");if(k>=32)clearInterval(tm)},45)}
+FX.tilt();
+})();
+</script>
+</body></html>

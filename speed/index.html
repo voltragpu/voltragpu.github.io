@@ -1,0 +1,34 @@
+<!doctype html><html lang="en" data-root="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed · VOLTRA</title><meta name="description" content="Estimated tokens per second for popular GPUs and models, from each card's memory bandwidth."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/speed/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/speed/">
+<meta property="og:title" content="Speed · VOLTRA"><meta property="og:description" content="Estimated tokens per second for popular GPUs and models, from each card's memory bandwidth."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Speed · VOLTRA"><meta name="twitter:description" content="Estimated tokens per second for popular GPUs and models, from each card's memory bandwidth."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+</head><body data-page="speed">
+<header class="ph"><div class="wrap"><div class="k">THE SPEED RACE</div><h1>Same model. <span class="grad">Different speed.</span></h1><p>The speed ceiling for each model on the GPUs people rent most, from each card's memory bandwidth, with today's cheapest offer for each.</p></div></header><section class="s" id="race" style="padding-top:20px"><div class="wrap"><div class="chips rv" id="chips"></div><p class="rv" style="color:var(--mute);margin:0 0 26px">Racing: <b id="raceModel" style="color:var(--ink)"></b></p><div class="race" id="raceBox"></div></div></section>
+<script src="../specs.js"></script><script src="../core.js"></script><script src="../fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+let model=MODELS[0];
+function drawChips(){$("chips").innerHTML=MODELS.map((m)=>`<button type="button" data-m="${m.id}" class="${m===model?"on":""}">${esc(m.name)} · ${m.tag}</button>`).join("");
+ $("chips").querySelectorAll("button").forEach((b)=>b.onclick=()=>{model=MODELS.find((m)=>m.id===b.dataset.m);drawChips();drawRace()})}
+function drawValue(){if(!$("vt"))return;const rows=ALL.filter((r)=>(r.gpus||1)===1).map((r)=>({r,e:est(r,model)})).filter((x)=>x.e&&x.e.fit).sort((a,b)=>a.e.usdM-b.e.usdM);
+ const seen=new Set(),top=[];for(const x of rows){const k=x.r.gpu+"|"+x.r.provider;if(seen.has(k))continue;seen.add(k);top.push(x);if(top.length===10)break}
+ const max=top.length?top[top.length-1].e.usdM:1;
+ $("vt").innerHTML=`<div class="vr h"><span>#</span><span>GPU</span><span class="x">VRAM</span><span>$ / hour</span><span class="x">est. tok/s</span><span>$ per 1M tokens</span><span class="x">value</span></div>`+top.map((x,i)=>`<div class="vr${i===0?" top":""}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="g">${esc(x.r.gpu)}<small>${esc(x.r.provider)}</small></span><span class="m x">${x.r.vram_gb} GB</span><span class="m">${money(x.r.price_gpu_hr)}</span><span class="m x">${Math.round(x.e.tps)}</span><span class="best ${i===0?"grad":""}">${money(x.e.usdM)}</span><span class="x"><div class="bar"><i style="--w:${(1-x.e.usdM/max*.85).toFixed(3)}"></i></div></span></div>`).join("")||`<div class="vr"><span></span><span class="g">No single GPU on offer fits this model right now.</span></div>`;
+ requestAnimationFrame(()=>$("vt").querySelectorAll(".bar i").forEach((b,i)=>setTimeout(()=>b.style.transform=`scaleX(${b.style.getPropertyValue("--w")})`,120+i*70)));
+ $("vnote").textContent=`${model.name} ${model.tag} needs about ${(model.params*model.bytes*1.2).toFixed(1)} GB. Speed is a ceiling from each card's memory bandwidth; real speed is lower.`}
+function drawRace(){$("raceModel").textContent=`${model.name} ${model.tag}`;
+ const LINEUP=[/^H200/,/^H100( SXM)?$/,/^A100 (PCIe|SXM)$/,/^RTX 5090$/,/^RTX 4090$/,/^L40S$/,/^RTX 3090$/,/^RTX A6000$/,/^RTX 4080$/,/T4$/];
+ const pick=[];for(const re of LINEUP){let b=null;for(const r of ALL){if((r.gpus||1)!==1||!re.test(r.gpu))continue;const e=est(r,model);if(!e||!e.fit)continue;if(!b||b.r.price_gpu_hr>r.price_gpu_hr)b={r,e}}if(b)pick.push(b)}
+ const L=pick.sort((a,b)=>b.e.tps-a.e.tps).slice(0,8),max=L.length?L[0].e.tps:1;
+ $("raceBox").innerHTML=L.map((x)=>`<div class="ln"><div class="nm">${esc(x.r.gpu)}<small>from ${money(x.r.price_gpu_hr)}/hr · ${esc(x.r.provider)}</small></div><div class="tr"><i data-w="${(x.e.tps/max*100).toFixed(1)}"></i></div><div class="v">${Math.round(x.e.tps)}<small>TOK/S MAX</small></div></div>`).join("")||'<div class="ln"><div class="nm">None of the popular GPUs on offer fits this model on one card.</div></div>';
+ const go=()=>$("raceBox").querySelectorAll(".tr i").forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+"%",i*120));
+ const r=$("race").getBoundingClientRect();if(r.top<innerHeight)go();else{const o=new IntersectionObserver((es)=>{if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.2});o.observe($("raceBox"))}}
+load().then((j)=>{ALL=j.rows||[];drawChips();drawRace()});
+})();
+</script>
+</body></html>

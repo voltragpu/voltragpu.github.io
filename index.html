@@ -1,0 +1,92 @@
+<!doctype html><html lang="en" data-root="./"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLTRA · Rent the GPU that delivers</title><meta name="description" content="Every rentable GPU from Vast.ai, RunPod and Akash, ranked by tokens per second and cost per million tokens for your model."><meta name="theme-color" content="#050806">
+<link rel="canonical" href="https://voltragpu.com/"><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Voltra"><meta property="og:url" content="https://voltragpu.com/">
+<meta property="og:title" content="VOLTRA · Rent the GPU that delivers"><meta property="og:description" content="Every rentable GPU from Vast.ai, RunPod and Akash, ranked by tokens per second and cost per million tokens for your model."><meta property="og:image" content="https://voltragpu.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="VOLTRA · Rent the GPU that delivers"><meta name="twitter:description" content="Every rentable GPU from Vast.ai, RunPod and Akash, ranked by tokens per second and cost per million tokens for your model."><meta name="twitter:image" content="https://voltragpu.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="gpu3d.css"><style>
+.hero h1{max-width:11ch;font-size:clamp(44px,6.4vw,100px)}.hero .wrap{pointer-events:none}.hero .wrap a,.hero .wrap button{pointer-events:auto}
+.hero:before{background:linear-gradient(90deg,var(--bg) 0%,rgba(5,8,6,.86) 34%,rgba(5,8,6,.2) 58%,transparent 72%)}
+.pill3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pill3 .pc{text-decoration:none;color:inherit;display:flex;flex-direction:column}.pill3 p{color:var(--mute);margin:0 0 18px;flex:1}.pill3 .pv{font:600 28px var(--hf);letter-spacing:-.02em}
+.xg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.xc{position:relative;display:flex;flex-direction:column;gap:8px;min-height:190px;border:1px solid var(--line);border-radius:20px;padding:22px;background:rgba(5,8,6,.72);text-decoration:none;color:inherit;overflow:hidden;transition:border-color .3s,transform .3s}
+.xc:hover{border-color:var(--c);transform:translateY(-4px)}.xc:before{content:"";position:absolute;inset:-1px;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(var(--rc),.14),transparent 40%);opacity:0;transition:opacity .3s}.xc:hover:before{opacity:1}
+.xc .k{font-size:11px}.xc h3{font:600 24px var(--hf);letter-spacing:-.02em}.xc p{margin:0;color:var(--mute);font-size:15px;flex:1}.xc b{font:600 22px var(--mf);background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xc .ar{position:absolute;right:20px;top:20px;font:500 18px var(--mf);color:var(--dim);transition:transform .3s,color .3s}.xc:hover .ar{transform:translate(4px,-4px);color:var(--c)}
+@media (max-width:900px){.pill3,.xg{grid-template-columns:1fr}.hero{flex-direction:column;padding-top:90px}.hero h1{font-size:clamp(42px,12vw,64px)}}
+</style>
+</head><body data-page="">
+<div id="intro"><div class="ib"><span style="animation-delay:0ms">V</span><span style="animation-delay:55ms">O</span><span style="animation-delay:110ms">L</span><span style="animation-delay:165ms">T</span><span style="animation-delay:220ms">R</span><span style="animation-delay:275ms">A</span></div><div class="ibar"><i></i></div><div class="it">READING THE GPU MARKET</div></div>
+<header class="hero" id="hero"><canvas id="streams"></canvas><div class="wrap">
+ <div class="k">THE GPU MARKET · PRICED AND MEASURED</div>
+ <h1><span class="w"><span>Rent</span></span> <span class="w"><span>the</span></span> <span class="w"><span>GPU</span></span><br><span class="w"><span class="grad">that</span></span> <span class="w"><span class="grad">delivers.</span></span></h1>
+ <p class="lede">Every rentable GPU from Vast.ai, RunPod and Akash on one page, ranked by what it really does for your model: tokens per second, and the cost of a million of them.</p>
+ <div class="cta"><a class="btn p" href="market/">Open the GPU market</a><a class="btn o" href="value/">Best value now</a></div>
+ <div class="stats"><div><b data-count="offers">0</b><span>live GPU offers</span></div><div><b data-count="models">0</b><span>GPU models</span></div><div><b data-count="low" data-money>$0</b><span>cheapest GPU-hour</span></div><div><b data-count="best" data-money>$0</b><span>best $ per 1M tokens</span></div></div>
+</div>
+<div class="rig" id="rig"><div class="floor"></div><div class="card3d" id="card3d"><div class="cw">
+ <div class="face front"><div class="shine"></div><div class="brandplate">VOLTRA · GPU</div><div class="fans"><div class="fan"><svg viewBox="0 0 100 100"><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(0 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(40 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(80 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(120 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(160 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(200 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(240 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(280 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(320 50 50)"/></svg><div class="hub"></div></div><div class="fan"><svg viewBox="0 0 100 100"><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(0 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(40 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(80 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(120 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(160 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(200 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(240 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(280 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(320 50 50)"/></svg><div class="hub"></div></div><div class="fan"><svg viewBox="0 0 100 100"><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(0 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(40 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(80 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(120 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(160 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(200 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(240 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.55)" transform="rotate(280 50 50)"/><path d="M50 50 C 54 30, 66 18, 80 14 C 70 26, 62 38, 56 50 Z" fill="rgba(var(--rc),.35)" transform="rotate(320 50 50)"/></svg><div class="hub"></div></div></div><div class="rgb"></div></div>
+ <div class="face back"></div><div class="face top"><b>VOLTRA</b></div><div class="face bottom"></div><div class="face left"></div><div class="face right"></div>
+</div></div>
+<div class="hud"><div class="call" style="left:2%;top:14%"><em></em><i></i><div><b id="hA">–</b><span>cheapest RTX 4090 / hr</span></div></div>
+<div class="call r" style="right:4%;top:6%"><em></em><i></i><div><b id="hB">–</b><span>H100 speed ceiling · 8B</span></div></div>
+<div class="call" style="left:8%;bottom:6%"><em></em><i></i><div><b id="hC">–</b><span>best $ per 1M tokens</span></div></div>
+<div class="call r" style="right:0;bottom:16%"><em></em><i></i><div><b id="hD">–</b><span>offers read just now</span></div></div></div>
+</div>
+<div class="scrollhint">SCROLL<i></i></div></header>
+<div class="ticker"><div class="t" id="tick"></div></div>
+<section class="s" data-orb><div class="wrap">
+ <div class="sh rv"><div><div class="k">WHAT WE DO</div><h2>Price it. Measure it. <span class="grad">Prove it.</span></h2></div><p>A GPU listing tells you a name and an hourly price. We add what it actually does.</p></div>
+ <div class="pill3">
+  <a class="pc rv" href="market/"><div class="ring"></div><div class="k">01 · PRICE</div><h3 style="margin:12px 0 10px">Every offer, one scale</h3><p>Live offers from three providers, per GPU-hour. Search, filter, open the offer.</p><b class="pv" id="p1">–</b></a>
+  <a class="pc rv" href="speed/"><div class="ring"></div><div class="k">02 · MEASURE</div><h3 style="margin:12px 0 10px">Tokens, not TFLOPS</h3><p>Speed and cost per million tokens for the model you'll run, from each card's memory.</p><b class="pv" id="p2">–</b></a>
+  <a class="pc rv" href="bench/"><div class="ring"></div><div class="k">03 · PROVE</div><h3 style="margin:12px 0 10px">The bench</h3><p>One command on your rented GPU checks it against its spec and leaves a fingerprint.</p><b class="pv">1 command</b></a>
+ </div>
+</div></section>
+<section class="s" style="padding-top:20px"><div class="wrap">
+ <div class="sh rv"><div><div class="k">EXPLORE</div><h2>Every tool, <span class="grad">its own page.</span></h2></div><p>Pick where to start. Every number below is read from the live market.</p></div>
+ <div class="xg" id="xg"></div>
+</div></section>
+<section class="fin"><div class="glow"></div><div class="wrap sh"><div class="k">STOP GUESSING</div><h2>Rent the GPU <span class="grad">that actually delivers.</span></h2><a class="btn p" href="market/">Open the GPU market</a></div></section>
+<script src="./specs.js"></script><script src="./core.js"></script><script src="./fx.js"></script>
+<script>
+(()=>{const {$,esc,money,est,gpuUrl,load,count}=G;let ALL=[];
+
+/* intro: shown once per visit */
+let seen=false;try{seen=sessionStorage.getItem("pg.intro")==="1";sessionStorage.setItem("pg.intro","1")}catch{}
+const endIntro=()=>{$("intro").classList.add("done");setTimeout(()=>$("hero").classList.add("in"),250)};setTimeout(endIntro,seen?0:1900);
+/* the card follows the mouse and turns as you scroll */
+const card=$("card3d");let mx=0,my=0,sy=0,tx=0,ty=0;addEventListener("pointermove",(e)=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});addEventListener("scroll",()=>{sy=scrollY},{passive:true});
+(function spin(now){const t=now/1000;tx+=((18+my*-14+Math.sin(t*.5)*3)-tx)*.06;ty+=((-28+mx*30+Math.sin(t*.35)*6-sy*.06)-ty)*.06;card.style.transform=`rotateX(${tx.toFixed(2)}deg) rotateY(${ty.toFixed(2)}deg) rotateZ(${(4+Math.sin(t*.4)*1.5).toFixed(2)}deg) translateY(${(Math.sin(t*.9)*8-sy*.15).toFixed(1)}px)`;requestAnimationFrame(spin)})(performance.now());
+/* data streams flowing into the card */
+(()=>{const c=$("streams"),g=c.getContext("2d"),D=Math.min(2,devicePixelRatio||1);let W,H;const RC=getComputedStyle(document.documentElement).getPropertyValue("--rc").trim();
+ const size=()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};size();addEventListener("resize",size);
+ const P=Array.from({length:90},()=>({a:Math.random()*6.28,r:.5+Math.random()*.6,s:.002+Math.random()*.004,k:Math.random()}));
+ (function f(){g.clearRect(0,0,W,H);const cx=W>900?W*.72:W*.5,cy=W>900?H*.5:H*.62;
+  for(const p of P){p.k+=p.s;if(p.k>1){p.k=0;p.a=Math.random()*6.28;p.r=.5+Math.random()*.6}const R=(1-p.k)*Math.max(W,H)*p.r,x=cx+Math.cos(p.a+p.k*1.2)*R,y=cy+Math.sin(p.a+p.k*1.2)*R*.55,x2=cx+Math.cos(p.a+(p.k-.03)*1.2)*(R+26),y2=cy+Math.sin(p.a+(p.k-.03)*1.2)*(R+26)*.55;
+   const gr=g.createLinearGradient(x2,y2,x,y);gr.addColorStop(0,`rgba(${RC},0)`);gr.addColorStop(1,`rgba(${RC},${(.15+p.k*.6).toFixed(2)})`);g.strokeStyle=gr;g.lineWidth=1.4;g.beginPath();g.moveTo(x2,y2);g.lineTo(x,y);g.stroke()}
+  requestAnimationFrame(f)})()})();
+/* explore cards: spotlight follows the cursor */
+document.addEventListener("pointermove",(e)=>{const c=e.target.closest(".xc");if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-b.left)+"px");c.style.setProperty("--y",(e.clientY-b.top)+"px")});
+load().then((j)=>{ALL=j.rows||[];const one=ALL.filter((r)=>(r.gpus||1)===1),m0=MODELS[0];
+ const ev=one.map((r)=>({r,e:est(r,m0)})).filter((x)=>x.e&&x.e.fit).sort((a,b)=>a.e.usdM-b.e.usdM),best=ev[0];
+ const cheapest=(re)=>one.filter((r)=>re.test(r.gpu)).sort((a,b)=>a.price_gpu_hr-b.price_gpu_hr)[0];
+ const r4090=cheapest(/^RTX 4090$/),h100=cheapest(/^H100( SXM)?$/),bwMax=Math.max(...one.map((r)=>bwOf(r.gpu)||0));
+ const vals={offers:ALL.length,models:new Set(ALL.map((r)=>r.gpu)).size,low:ALL.reduce((m,r)=>Math.min(m,r.price_gpu_hr),1e9),best:best?best.e.usdM:0};
+ setTimeout(()=>document.querySelectorAll("[data-count]").forEach((el)=>count(el,vals[el.dataset.count],el.hasAttribute("data-money"))),2000);
+ $("hA").textContent=r4090?money(r4090.price_gpu_hr):"–";$("hB").textContent=h100?Math.round(est(h100,m0).tps)+" tok/s":"–";$("hC").textContent=best?money(best.e.usdM):"–";$("hD").textContent=ALL.length;
+ $("p1").textContent=ALL.length+" offers";$("p2").textContent=best?money(best.e.usdM)+" / 1M":"–";
+ const pick=new Map();for(const r of ALL)if(!pick.has(r.gpu)||pick.get(r.gpu).price_gpu_hr>r.price_gpu_hr)pick.set(r.gpu,r);
+ const items=[...pick.values()].filter((r)=>bwOf(r.gpu)).sort((a,b)=>(b.vram_gb||0)-(a.vram_gb||0)).slice(0,30).map((r)=>`<span><b>${esc(r.gpu)}</b> ${r.vram_gb||"?"} GB · <em>${money(r.price_gpu_hr)}/hr</em> · ${esc(r.provider)}</span>`).join("");$("tick").innerHTML=items+items;
+ const spread=(()=>{const m=new Map();for(const r of one){const a=m.get(r.gpu)||[];a.push(r.price_gpu_hr);m.set(r.gpu,a)}return Math.max(...[...m.values()].filter((a)=>a.length>1).map((a)=>Math.max(...a)/Math.min(...a)))})();
+ const fast=one.map((r)=>({r,e:est(r,m0)})).filter((x)=>x.e&&x.e.fit).sort((a,b)=>b.e.tps-a.e.tps)[0];
+ const X=[["market","MARKET","Every offer","Search, filter and sort all live offers, then open the one you want.",ALL.length+" offers"],["value","VALUE","The real cheapest","Ranked by cost per million tokens, not the hourly sticker.",best?money(best.e.usdM)+" / 1M":"–"],["speed","SPEED","The speed race","Tokens per second for popular cards, side by side.",fast?Math.round(fast.e.tps)+" tok/s top":"–"],
+  ["galaxy","GALAXY","Every offer, one map","Price against memory speed. The best deals sit top-left.",one.filter((r)=>bwOf(r.gpu)).length+" dots"],["fit","FIT","Will it fit?","Slide your model and watch the cards that can't hold it drop out.","1B to 405B"],["cost","COST","Your monthly bill","Your daily tokens on the cheapest card that fits.","per month"],
+  ["bench","BENCH","Measure the card","One command checks a rented GPU against its spec.","bench.sh"],["providers","PROVIDERS","Report cards","Each provider's catalog today, scores as benches come in.","3 providers"],["faq","FAQ","Straight answers","How prices are read and how speed is estimated.",spread?spread.toFixed(1)+"× price gaps":"5 answers"]];
+ $("xg").innerHTML=X.map(([s,k,h,p,b])=>`<a class="xc rv" href="${s}/"><span class="ar">↗</span><span class="k">${k}</span><h3>${h}</h3><p>${p}</p><b>${b}</b></a>`).join("");FX.reveal();FX.tilt()});
+
+})();
+</script>
+</body></html>
